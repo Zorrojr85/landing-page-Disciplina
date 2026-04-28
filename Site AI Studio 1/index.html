@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Disciplina: O Caminho para a Produtividade Real</title>
+  
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Configurações do Tailwind & CSS Customizado -->
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Animação do Livro Flutuando */
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotateY(0deg) rotateX(0deg); }
+      50% { transform: translateY(-15px) rotateY(5deg) rotateX(2deg); }
+    }
+    .animate-float {
+      animation: float 5s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+
+    /* Animação de Pulso do Subtítulo */
+    @keyframes pulse-scale {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+    .animate-pulse-scale {
+      animation: pulse-scale 2s infinite;
+    }
+
+    /* Sistema de Fade In (Scroll) */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* Utilitário para perspectiva */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#05070a] text-white selection:bg-amber-500 selection:text-black pb-24">
+
+  <!-- Sticky Bottom CTA para Mobile -->
+  <div class="fixed bottom-0 left-0 w-full z-[100] px-4 py-4 md:hidden">
+    <div class="fade-in visible bg-white/5 backdrop-blur-xl border border-white/10 p-2 rounded-3xl shadow-2xl">
+      <a href="https://checkout.escalepay.com/2427532" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-amber-500 text-black px-6 py-4 rounded-2xl font-black text-lg shadow-lg active:scale-95 transition-all">
+        <span>COMEÇAR AGORA</span>
+        <div class="bg-black/10 p-1 rounded-full flex items-center justify-center">
+          <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="fixed top-0 w-full z-50 bg-[#05070a]/80 backdrop-blur-md border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div class="font-bold text-lg tracking-tighter uppercase flex items-center gap-2">
+        <i data-lucide="zap" class="w-5 h-5 text-amber-500 fill-amber-500"></i>
+        <span>Disciplina Real</span>
+      </div>
+      <a href="https://checkout.escalepay.com/2427532" target="_blank" rel="noopener noreferrer" class="hidden sm:flex bg-amber-500 text-black px-5 py-2 rounded-full text-sm font-bold hover:bg-amber-400 transition-colors">
+        Garantir Acesso
+      </a>
+    </div>
+  </header>
+
+  <main class="pt-24">
+    <!-- Hero Section -->
+    <section class="px-6 max-w-4xl mx-auto text-center py-12 md:py-20 relative">
+      <div class="fade-in">
+        <div class="mb-12">
+          <!-- Floating Book Component -->
+          <div class="relative w-64 h-80 mx-auto perspective-1000 shadow-[0_45px_70px_-15px_rgba(0,0,0,0.6)] animate-float">
+            <!-- Book Cover -->
+            <div class="w-full h-full rounded-r-lg overflow-hidden border border-amber-500/30 relative bg-[#0a0f1d] flex flex-col items-center justify-center text-center">
+              
+              <!-- Placeholder Text (fica atrás da imagem e aparece se dar erro) -->
+              <div class="absolute inset-0 bg-gradient-to-br from-[#121b2d] to-[#04060b] flex flex-col items-center justify-center p-8 z-0">
+                <div class="text-amber-500 font-black text-4xl mb-4 italic leading-none tracking-tighter">DISCIPLINA:</div>
+                <div class="text-white text-[10px] font-bold uppercase tracking-[0.3em] mb-8 leading-tight">O CAMINHO PARA A PRODUTIVIDADE REAL</div>
+                <div class="w-12 h-0.5 bg-amber-500 mx-auto mb-8"></div>
+                <div class="text-neutral-500 text-[10px] uppercase font-bold tracking-widest">Augusto Frederico</div>
+              </div>
+
+              <!-- Imagem Real -->
+              <img src="./capa.jpg" alt="Disciplina: O Caminho para a Produtividade Real" class="w-full h-full object-cover relative z-10" onerror="this.style.display='none'" referrerpolicy="no-referrer" />
+              
+              <!-- Efeitos Visuais -->
+              <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/5 to-transparent opacity-40 skew-x-[-20deg] z-20"></div>
+              <div class="absolute top-[20%] left-0 w-[1px] h-[60%] bg-gradient-to-b from-transparent via-amber-400 to-transparent shadow-[0_0_10px_rgba(251,191,36,0.5)] z-20"></div>
+              <div class="absolute top-[20%] right-0 w-[1px] h-[60%] bg-gradient-to-b from-transparent via-amber-400 to-transparent shadow-[0_0_10px_rgba(251,191,36,0.5)] z-20"></div>
+            </div>
+            <!-- Spine Shadow -->
+            <div class="absolute top-0 left-0 w-3 h-full bg-gradient-to-r from-black/60 to-transparent border-r border-white/5 z-30"></div>
+          </div>
+        </div>
+
+        <span class="inline-block px-3 py-1 bg-amber-500/10 text-amber-500 text-xs font-bold tracking-widest uppercase rounded-full mb-6 border border-amber-500/20">
+          Método Comprovado
+        </span>
+        <h1 class="text-4xl md:text-7xl font-black tracking-tight mb-8 leading-[1.1] uppercase italic">
+          Disciplina: <span class="text-amber-500">O caminho</span> para a Produtividade Real
+        </h1>
+        <p class="text-xl md:text-2xl text-neutral-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+          O método simples para fazer o que precisa ser feito — mesmo quando você não quer.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="https://checkout.escalepay.com/2427532" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-amber-500 text-black px-10 py-5 rounded-2xl text-xl font-black flex items-center justify-center gap-2 shadow-xl shadow-amber-500/20 hover:scale-105 active:scale-95 transition-all">
+            QUERO TER DISCIPLINA <i data-lucide="arrow-right" class="w-6 h-6 shrink-0"></i>
+          </a>
+        </div>
+        
+        <div class="mt-8 flex items-center justify-center gap-6 text-neutral-500 text-sm font-medium">
+          <div class="flex items-center gap-1"><i data-lucide="trophy" class="w-4 h-4 text-amber-500"></i> 100% Digital</div>
+          <div class="flex items-center gap-1"><i data-lucide="clock" class="w-4 h-4 text-amber-500"></i> Acesso Imediato</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="bg-neutral-900/50 py-20 border-y border-white/5">
+      <div class="max-w-xl mx-auto px-6">
+        <div class="fade-in">
+          <h2 class="text-xs font-black mb-10 text-center uppercase tracking-[0.4em] text-amber-500">
+            A REALIDADE ATUAL
+          </h2>
+          <ul class="space-y-4">
+            <li class="flex gap-4 items-center bg-white/5 p-5 rounded-2xl border border-white/5">
+              <i data-lucide="x-circle" class="w-6 h-6 text-neutral-600 shrink-0"></i>
+              <span class="text-lg font-medium text-neutral-300">Você começa motivado… mas nunca termina?</span>
+            </li>
+            <li class="flex gap-4 items-center bg-white/5 p-5 rounded-2xl border border-white/5">
+              <i data-lucide="x-circle" class="w-6 h-6 text-neutral-600 shrink-0"></i>
+              <span class="text-lg font-medium text-neutral-300">Já prometeu que ia mudar… e desistiu em poucos dias?</span>
+            </li>
+            <li class="flex gap-4 items-center bg-white/5 p-5 rounded-2xl border border-white/5">
+              <i data-lucide="x-circle" class="w-6 h-6 text-neutral-600 shrink-0"></i>
+              <span class="text-lg font-medium text-neutral-300">Sente que sabe o que fazer, mas falta consistência?</span>
+            </li>
+            <li class="flex gap-4 items-center bg-white/5 p-5 rounded-2xl border border-white/5">
+              <i data-lucide="x-circle" class="w-6 h-6 text-neutral-600 shrink-0"></i>
+              <span class="text-lg font-medium text-neutral-300">Procrastina mesmo sabendo que isso está travando sua vida?</span>
+            </li>
+          </ul>
+          <div class="mt-12 text-center">
+            <p class="text-neutral-400 text-lg">O problema não é falta de inteligência.</p>
+            <span class="animate-pulse-scale font-black text-amber-500 mt-4 block text-2xl tracking-tighter uppercase italic translate-transform inline-block">
+              👉 É falta de disciplina estruturada.
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Insight Section -->
+    <section class="py-24 px-6 max-w-4xl mx-auto text-center">
+      <div class="fade-in">
+        <div class="p-10 md:p-20 bg-white rounded-[3.5rem] text-black overflow-hidden relative shadow-2xl relative z-0">
+          <div class="absolute -top-6 -right-6 w-32 h-32 text-amber-500 opacity-20 -z-10 flex">
+             <i data-lucide="star" class="w-full h-full"></i>
+          </div>
+          <h2 class="text-2xl md:text-3xl font-black mb-10 tracking-widest uppercase leading-none italic z-10 relative">
+            A verdade que <span class="text-amber-500">ninguém</span> te conta:
+          </h2>
+          <div class="space-y-6 mb-10 relative z-10">
+            <p class="text-neutral-500 text-xl font-bold uppercase tracking-widest">Motivação é temporária.</p>
+            <p class="text-4xl md:text-6xl font-black tracking-tighter uppercase leading-[0.9]">
+              Disciplina é o que cria resultados reais.
+            </p>
+          </div>
+          <p class="text-xl text-neutral-700 max-w-xl mx-auto font-medium relative z-10">
+            Disciplina não é talento — é um sistema que você pode aprender.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- What's Inside -->
+    <section class="py-20 px-6 max-w-4xl mx-auto">
+      <div class="fade-in">
+        <div class="text-center mb-16">
+          <span class="text-amber-500 font-bold uppercase tracking-widest text-sm">O Guia Definitivo</span>
+          <h2 class="text-4xl md:text-6xl font-black mb-6 uppercase italic tracking-tighter">O que você vai encontrar</h2>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="flex gap-4 p-6 bg-white/5 rounded-3xl border border-white/10 items-center hover:bg-white/[0.08] transition-colors">
+            <i data-lucide="check-circle-2" class="w-6 h-6 text-amber-500 shrink-0"></i>
+            <span class="font-bold text-neutral-200">Como criar hábitos que realmente duram</span>
+          </div>
+          <div class="flex gap-4 p-6 bg-white/5 rounded-3xl border border-white/10 items-center hover:bg-white/[0.08] transition-colors">
+            <i data-lucide="check-circle-2" class="w-6 h-6 text-amber-500 shrink-0"></i>
+            <span class="font-bold text-neutral-200">O método para vencer a procrastinação diariamente</span>
+          </div>
+          <div class="flex gap-4 p-6 bg-white/5 rounded-3xl border border-white/10 items-center hover:bg-white/[0.08] transition-colors">
+            <i data-lucide="check-circle-2" class="w-6 h-6 text-amber-500 shrink-0"></i>
+            <span class="font-bold text-neutral-200">Como manter consistência mesmo sem motivação</span>
+          </div>
+          <div class="flex gap-4 p-6 bg-white/5 rounded-3xl border border-white/10 items-center hover:bg-white/[0.08] transition-colors">
+            <i data-lucide="check-circle-2" class="w-6 h-6 text-amber-500 shrink-0"></i>
+            <span class="font-bold text-neutral-200">Técnicas simples para aumentar o foco e produtividade</span>
+          </div>
+          <div class="flex gap-4 p-6 bg-white/5 rounded-3xl border border-white/10 items-center hover:bg-white/[0.08] transition-colors">
+            <i data-lucide="check-circle-2" class="w-6 h-6 text-amber-500 shrink-0"></i>
+            <span class="font-bold text-neutral-200">Como reprogramar sua mente para agir automaticamente</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- For Whom -->
+    <section class="bg-amber-500 py-20 text-black">
+      <div class="max-w-4xl mx-auto px-6">
+        <div class="fade-in">
+          <h2 class="text-3xl md:text-5xl font-black mb-12 text-center uppercase italic tracking-tighter">🔥 Para quem é este eBook?</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-black text-white p-6 rounded-3xl font-bold flex items-start gap-4">
+              <i data-lucide="zap" class="w-5 h-5 text-amber-500 shrink-0 mt-1"></i>
+              <span>Pessoas que querem melhorar a vida pessoal e profissional</span>
+            </div>
+            <div class="bg-black text-white p-6 rounded-3xl font-bold flex items-start gap-4">
+              <i data-lucide="zap" class="w-5 h-5 text-amber-500 shrink-0 mt-1"></i>
+              <span>Empreendedores que precisam de mais foco e execução</span>
+            </div>
+            <div class="bg-black text-white p-6 rounded-3xl font-bold flex items-start gap-4">
+              <i data-lucide="zap" class="w-5 h-5 text-amber-500 shrink-0 mt-1"></i>
+              <span>Estudantes que querem parar de procrastinar</span>
+            </div>
+            <div class="bg-black text-white p-6 rounded-3xl font-bold flex items-start gap-4">
+              <i data-lucide="zap" class="w-5 h-5 text-amber-500 shrink-0 mt-1"></i>
+              <span>Qualquer pessoa cansada de começar e não terminar</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bonus -->
+    <section class="py-24 px-6 max-w-4xl mx-auto">
+      <div class="fade-in">
+        <div class="bg-neutral-900 rounded-[3rem] p-10 md:p-16 border border-white/10 relative overflow-hidden group">
+          <div class="absolute top-0 right-0 p-8 transform rotate-12 transition-transform duration-500 group-hover:scale-110">
+            <i data-lucide="gift" class="w-20 h-20 text-amber-500 opacity-20"></i>
+          </div>
+          <div class="relative z-10">
+            <span class="text-amber-500 font-bold tracking-widest text-xs uppercase block mb-4">Entrega Imediata</span>
+            <h2 class="text-3xl md:text-5xl font-black mb-8 uppercase italic tracking-tighter">🎁 BÔNUS EXCLUSIVO</h2>
+            <div class="flex flex-col md:flex-row gap-8 items-center bg-white/5 p-8 rounded-[2rem] border border-white/5">
+              <div class="bg-amber-500 p-6 rounded-3xl shrink-0">
+                <i data-lucide="check-circle" class="w-12 h-12 text-black"></i>
+              </div>
+              <div>
+                <h3 class="text-2xl font-bold text-white mb-2">Checklist de Disciplina Diária</h3>
+                <p class="text-lg text-neutral-400 leading-relaxed">
+                  Um guia prático para aplicar todos os dias e garantir que você está no caminho certo — sem pensar demais.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="py-20 px-6 text-center max-w-xl mx-auto">
+      <div class="fade-in">
+        <h2 class="text-amber-500 font-black uppercase tracking-[0.5em] mb-12 text-sm">Oportunidade</h2>
+        <div class="bg-white text-black p-12 rounded-[4rem] shadow-2xl relative">
+          <div class="absolute -top-5 left-1/2 -translate-x-1/2 bg-black text-amber-500 px-6 py-2 rounded-full text-xs font-black tracking-widest shadow-xl uppercase whitespace-nowrap">
+            Acesso Vitalício
+          </div>
+          <p class="text-neutral-400 mb-2 line-through text-lg">999,00 MT</p>
+          <div class="text-7xl font-black mb-6 tracking-tighter">
+            259,99 <span class="text-xl font-bold text-neutral-400 uppercase">mt</span>
+          </div>
+          <p class="text-amber-700 font-black mb-12 bg-amber-500/10 py-3 px-6 rounded-2xl inline-block italic text-sm">
+            Menos do que você gastaria em um jantar.
+          </p>
+          
+          <div class="space-y-6 pt-10 border-t border-neutral-100">
+            <div class="flex justify-center gap-4">
+              <div class="flex flex-col items-center">
+                <div class="w-16 h-10 bg-neutral-100 rounded-xl flex items-center justify-center text-black font-black italic scale-90">M-PESA</div>
+              </div>
+              <div class="flex flex-col items-center">
+                <div class="w-16 h-10 bg-neutral-100 rounded-xl flex items-center justify-center text-black font-black italic scale-90">EMOLA</div>
+              </div>
+            </div>
+            <p class="text-[10px] font-black text-neutral-400 uppercase tracking-widest flex items-center justify-center gap-2">
+               <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i> Compra segura & Criptografada
+            </p>
+          </div>
+
+          <a href="https://checkout.escalepay.com/2427532" target="_blank" rel="noopener noreferrer" class="mt-12 block w-full bg-black text-amber-500 py-6 rounded-[2.5rem] text-2xl font-black uppercase tracking-tighter shadow-2xl hover:scale-105 active:scale-95 transition-transform">
+            COMECE AGORA
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-24 px-6 bg-[#0a0f1d] overflow-hidden relative">
+      <!-- Glow background fixo em CSS -->
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,158,11,0.05)_0%,transparent_70%)]"></div>
+      <div class="max-w-4xl mx-auto relative z-10">
+        <div class="fade-in">
+          <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-6xl font-black mb-6 uppercase italic tracking-tighter">⚡ Escolha viver sua melhor versão</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="flex gap-4 items-center p-6 bg-white/5 rounded-[2rem] border border-white/10 backdrop-blur-sm">
+              <i data-lucide="check-circle" class="w-6 h-6 text-amber-500"></i>
+              <span class="text-lg font-bold text-neutral-200">Acordar e fazer o que precisa sem desculpas</span>
+            </div>
+            <div class="flex gap-4 items-center p-6 bg-white/5 rounded-[2rem] border border-white/10 backdrop-blur-sm">
+              <i data-lucide="check-circle" class="w-6 h-6 text-amber-500"></i>
+              <span class="text-lg font-bold text-neutral-200">Cumprir metas de forma consistente</span>
+            </div>
+            <div class="flex gap-4 items-center p-6 bg-white/5 rounded-[2rem] border border-white/10 backdrop-blur-sm">
+              <i data-lucide="check-circle" class="w-6 h-6 text-amber-500"></i>
+              <span class="text-lg font-bold text-neutral-200">Ter controle sobre seus hábitos</span>
+            </div>
+            <div class="flex gap-4 items-center p-6 bg-white/5 rounded-[2rem] border border-white/10 backdrop-blur-sm">
+              <i data-lucide="check-circle" class="w-6 h-6 text-amber-500"></i>
+              <span class="text-lg font-bold text-neutral-200">Evoluir todos os dias</span>
+            </div>
+          </div>
+          
+          <div class="text-center mt-20">
+            <div class="max-w-md mx-auto bg-white p-12 rounded-[3.5rem] text-black">
+               <h3 class="text-2xl font-black mb-8 uppercase italic tracking-tighter">Decisão simples:</h3>
+               <div class="space-y-6 text-xl">
+                 <p class="text-neutral-400 font-bold">Você pode continuar como está…</p>
+                 <p class="font-black text-amber-600 uppercase">Ou pode dar o primeiro passo hoje.</p>
+               </div>
+               <a href="https://checkout.escalepay.com/2427532" target="_blank" rel="noopener noreferrer" class="mt-10 block bg-black text-white py-5 rounded-2xl text-xl font-black uppercase hover:bg-amber-600 transition-colors">
+                Garanta seu eBook
+              </a>
+              <p class="mt-8 text-neutral-500 text-sm font-bold uppercase tracking-widest">
+                Acesso imediato via Mpesa ou Emola.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-16 bg-black text-center px-6 border-t border-white/5">
+    <div class="flex items-center justify-center gap-2 mb-8 text-amber-500">
+       <i data-lucide="star" class="w-5 h-5 fill-amber-500"></i>
+       <i data-lucide="star" class="w-5 h-5 fill-amber-500"></i>
+       <i data-lucide="star" class="w-5 h-5 fill-amber-500"></i>
+       <i data-lucide="star" class="w-5 h-5 fill-amber-500"></i>
+       <i data-lucide="star" class="w-5 h-5 fill-amber-500"></i>
+    </div>
+    <p class="text-neutral-500 text-xs font-bold uppercase tracking-[0.2em] mb-4">© 2026 Disciplina: O caminho para a Produtividade Real</p>
+    <p class="text-neutral-700 text-[10px] uppercase font-bold tracking-widest">Augusto Frederico</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // 1. Inicializar Ícones (Lucide)
+    lucide.createIcons();
+
+    // 2. Sistema de Fade In (Scroll)
+    document.addEventListener('DOMContentLoaded', () => {
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.1
+      };
+
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target); // Anima apenas uma vez
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.fade-in').forEach(el => {
+        observer.observe(el);
+      });
+    });
+  </script>
+</body>
+</html>
